@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Hamza AI Chatbot</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      background: #0f172a;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 40px;
+    }
+
+    h2 {
+      margin-bottom: 10px;
+    }
+
+    #chat {
+      width: 90%;
+      max-width: 500px;
+      height: 400px;
+      background: #1e293b;
+      padding: 10px;
+      overflow-y: auto;
+      border-radius: 10px;
+    }
+
+    input {
+      width: 70%;
+      padding: 10px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 5px;
+    }
+
+    button {
+      padding: 10px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .user { color: #38bdf8; margin: 5px 0; }
+    .ai { color: #34d399; margin: 5px 0; }
+  </style>
+</head>
+
+<body>
+
+<h2>🤖 Hamza AI</h2>
+
+<div id="chat"></div>
+
+<input id="text" placeholder="Bir şey yaz..." />
+<button onclick="send()">Gönder</button>
+
+<script>
+function addMessage(text, type) {
+  let div = document.createElement("div");
+  div.innerText = text;
+  div.className = type;
+  document.getElementById("chat").appendChild(div);
+
+  let chat = document.getElementById("chat");
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function aiReply(msg) {
+  msg = msg.toLowerCase();
+
+  if (msg.includes("python")) {
+    return "Python kolay ve güçlü bir programlama dilidir. print() ile başlarsın.";
+  }
+
+  if (msg.includes("html")) {
+    return "HTML web sitelerinin iskeletidir.";
+  }
+
+  if (msg.includes("javascript") || msg.includes("js")) {
+    return "JavaScript web sitelerini canlı hale getirir.";
+  }
+
+  if (msg.includes("nasıl kod")) {
+    return "Kod öğrenmek için HTML, CSS ve JavaScript ile başlayabilirsin.";
+  }
+
+  if (msg.includes("merhaba")) {
+    return "Merhaba 👋 Ben Hamza AI, kodlama hakkında konuşabilirim.";
+  }
+
+  return "Kodlama ile ilgili soru sorabilirsin (Python, HTML, JS).";
+}
+
+function send() {
+  let input = document.getElementById("text");
+  let text = input.value;
+
+  if (text.trim() === "") return;
+
+  addMessage("Sen: " + text, "user");
+  addMessage("Hamza AI: " + aiReply(text), "ai");
+
+  input.value = "";
+}
+</script>
+
+</body>
+</html>
